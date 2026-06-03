@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Table Styling</title>
+
+    <style>
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        th {
+            border: 1px solid #333;
+            padding: 12px;
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        td {
+            border: 1px solid #333;
+            padding: 10px;
+            background-color: #f9f9f9;
+        }
+
+        /* Zebra Striping */
+        tr:nth-child(even) {
+            background-color: #e6e6e6;
+        }
+    </style>
+</head>
+<body>
+
+    <h2 style="text-align:center;">Events Admin Table</h2>
+
+    <table>
+        <tr>
+            <th>Event ID</th>
+            <th>Event Name</th>
+            <th>Date</th>
+            <th>Available Seats</th>
+        </tr>
+
+        <tr>
+            <td>101</td>
+            <td>Rock Concert</td>
+            <td>15-Jun-2026</td>
+            <td>50</td>
+        </tr>
+
+        <tr>
+            <td>102</td>
+            <td>Baking Workshop</td>
+            <td>20-Jun-2026</td>
+            <td>30</td>
+        </tr>
+
+        <tr>
+            <td>103</td>
+            <td>Yoga Session</td>
+            <td>25-Jun-2026</td>
+            <td>25</td>
+        </tr>
+
+        <tr>
+            <td>104</td>
+            <td>Community Festival</td>
+            <td>30-Jun-2026</td>
+            <td>100</td>
+        </tr>
+    </table>
+
+</body>
+</html>

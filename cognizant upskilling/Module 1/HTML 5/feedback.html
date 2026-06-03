@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Feedback Portal</title>
+    <style>
+       body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 20px;
+}
+
+.form-container {
+    max-width: 450px;
+    margin: auto;
+    border: 1px solid #ccc;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.field {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+#eventLogo {
+    width: 120px;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+    display: block;
+    margin: 10px auto;
+}
+
+.enlarge {
+    transform: scale(2.2);
+}
+
+.error-msg {
+    color: #d9534f;
+    font-size: 0.85em;
+    display: none;
+    margin-top: 5px;
+}
+
+.fee-label {
+    font-weight: bold;
+    color: #0275d8;
+}
+
+button {
+    background-color: #5cb85c;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 1em;
+}
+</Style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2 style="text-align: center;">Event Feedback</h2>
+
+    <div class="field">
+        <label>Double-click the logo to inspect:</label>
+        <img id="eventLogo" src="c:\Users\santhosh\Downloads\feedback logo.png" alt="Event Logo" ondblclick="toggleSize()">
+    </div>
+
+    <div class="field">
+        <label for="phone">Phone Number:</label>
+        <input type="text" id="phone" placeholder="10-digit number" onblur="validatePhone()">
+        <span id="phoneError" class="error-msg">Invalid format. Please enter 10 digits.</span>
+    </div>
+
+    <div class="field">
+        <label for="eventSelect">Choose Your Event:</label>
+        <select id="eventSelect" onchange="updateFee()">
+            <option value="0">-- Select --</option>
+            <option value="25">Community Meetup ($25)</option>
+            <option value="150">Tech Summit ($150)</option>
+            <option value="0">Volunteering (Free)</option>
+        </select>
+        <p id="feeDisplay">Event Fee: <span class="fee-label">$0</span></p>
+    </div>
+
+    <div class="field">
+        <label for="feedbackText">Feedback:</label>
+        <textarea id="feedbackText" rows="4" onkeyup="updateCount()" placeholder="Share your experience..."></textarea>
+        <div style="text-align: right; font-size: 0.8em; color: #666;">
+            Count: <span id="counter">0</span> characters
+        </div>
+    </div>
+
+    <button onclick="handleSubmission()">Submit Feedback</button>
+</div>
+
+<script>
+    
+    function validatePhone() {
+        const phoneInput = document.getElementById('phone').value;
+        const error = document.getElementById('phoneError');
+        const phonePattern = /^\d{10}$/;
+        error.style.display = phonePattern.test(phoneInput) ? 'none' : 'block';
+    }
+
+    function updateFee() {
+        const fee = document.getElementById('eventSelect').value;
+        document.querySelector('.fee-label').innerText = `$${fee}`;
+    }
+
+    function toggleSize() {
+        document.getElementById('eventLogo').classList.toggle('enlarge');
+    }
+
+    function updateCount() {
+        const textLength = document.getElementById('feedbackText').value.length;
+        document.getElementById('counter').innerText = textLength;
+    }
+
+    function handleSubmission() {
+        const phoneValid = !document.getElementById('phoneError').style.display || 
+                           document.getElementById('phoneError').style.display === 'none';
+        
+        if (phoneValid && document.getElementById('phone').value !== "") {
+            alert("Thank you! Your feedback has been recorded.");
+        } else {
+            alert("Please correct the errors in the form first.");
+        }
+    }
+</script>
+
+</body>
+</html>

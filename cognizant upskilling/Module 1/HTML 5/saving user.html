@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Event Preferences Demo</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 400px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #f9f9f9;
+    }
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      margin-bottom: 16px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      background: #ff4757;
+      color: white;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #e04050;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Event Settings</h2>
+    
+    <label for="eventDropdown">Default Event Type</label>
+    <select id="eventDropdown">
+      <option value="">Select a preference...</option>
+      <option value="conf">Conference</option>
+      <option value="work">Workshop</option>
+      <option value="net">Networking</option>
+    </select>
+
+    <button id="clearPrefsBtn">Clear All Preferences</button>
+  </div>
+
+  <script>
+    const dropdown = document.getElementById('eventDropdown');
+    const clearBtn = document.getElementById('clearPrefsBtn');
+
+    const savedEvent = localStorage.getItem('user_event_pref');
+    if (savedEvent) {
+      dropdown.value = savedEvent;
+    }
+ 
+    dropdown.addEventListener('change', () => {
+      if (dropdown.value) {
+        localStorage.setItem('user_event_pref', dropdown.value);
+        sessionStorage.setItem('session_active', 'true');
+      } else {
+        localStorage.removeItem('user_event_pref');
+      }
+    });
+
+    clearBtn.addEventListener('click', () => {
+      localStorage.clear();
+      sessionStorage.clear();
+      dropdown.value = ''; // Reset UI view
+      alert('Preferences wiped successfully.');
+    });
+  </script>
+
+</body>
+</html>

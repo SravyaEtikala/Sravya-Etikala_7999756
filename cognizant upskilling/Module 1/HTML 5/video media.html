@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Promo Video</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        video {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        #message {
+            color: green;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Event Promo Video</h2>
+
+    <video controls oncanplay="videoReady()">
+
+        <source src="c:\Users\santhosh\Downloads\event promo.mp4" type="video/mp4">
+
+        Your browser does not support video.
+
+    </video>
+
+    <p id="message"></p>
+
+    <hr>
+
+    <h3>Event Registration Form</h3>
+
+    <input type="text" id="name" placeholder="Enter your name">
+
+    <textarea id="feedback"
+              rows="4"
+              placeholder="Enter feedback"></textarea>
+
+</div>
+
+<script>
+
+    let formChanged = false;
+
+    document.getElementById("name").addEventListener("input", function() {
+        formChanged = true;
+    });
+
+    document.getElementById("feedback").addEventListener("input", function() {
+        formChanged = true;
+    });
+
+    function videoReady() {
+
+        document.getElementById("message").innerHTML =
+            "Video ready to play!";
+    }
+
+    window.onbeforeunload = function(event) {
+
+        if(formChanged) {
+
+            event.preventDefault();
+
+            event.returnValue =
+                "You have unsaved changes. Are you sure you want to leave?";
+        }
+    };
+
+</script>
+
+</body>
+</html>

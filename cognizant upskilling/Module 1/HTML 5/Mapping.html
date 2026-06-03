@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Preference</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background-color: lightgray;
+        }
+
+        .box{
+            width: 350px;
+            background-color: white;
+            padding: 20px;
+            margin: auto;
+            margin-top: 100px;
+            border-radius: 10px;
+        }
+
+        select{
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        button{
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            background-color: green;
+            color: white;
+            border: none;
+        }
+
+        p{
+            color: blue;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h2>Select Event Type</h2>
+
+        <select id="event" onchange="saveData()">
+
+            <option value="">Select</option>
+
+            <option value="Music">Music</option>
+
+            <option value="Workshop">Workshop</option>
+
+            <option value="Sports">Sports</option>
+
+            <option value="Seminar">Seminar</option>
+
+        </select>
+
+        <p id="msg"></p>
+
+        <button onclick="clearData()">
+            Clear Preferences
+        </button>
+
+    </div>
+
+<script>
+
+    window.onload = function(){
+
+        let saved =
+        localStorage.getItem("eventType");
+
+        if(saved){
+
+            document.getElementById("event").value = saved;
+
+            document.getElementById("msg").innerHTML =
+            "Saved Event : " + saved;
+        }
+    }
+
+    function saveData(){
+
+        let eventName =
+        document.getElementById("event").value;
+
+        localStorage.setItem(
+        "eventType",
+        eventName
+        );
+
+        sessionStorage.setItem(
+        "sessionEvent",
+        eventName
+        );
+
+        document.getElementById("msg").innerHTML =
+        "Preference Saved";
+    }
+
+    function clearData(){
+
+        localStorage.clear();
+
+        sessionStorage.clear();
+
+        document.getElementById("event").value = "";
+
+        document.getElementById("msg").innerHTML =
+        "Preferences Cleared";
+    }
+
+</script>
+
+</body>
+</html>

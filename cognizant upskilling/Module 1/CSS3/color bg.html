@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Color & Background Styling</title>
+
+    <style>
+        body {
+            /* Fallback color */
+            background-color: #f0f4f8;
+
+            /* Background image */
+            background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Gradient header */
+        .header {
+            background: linear-gradient(to right, #0047AB, #00AEEF);
+            color: #ffffff;
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .event-section {
+            background-color: rgba(255, 255, 255, 0.85);
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #0047AB; /* HEX color */
+        }
+
+        p {
+            color: rgba(50, 50, 50, 0.9); /* RGBA color */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Community Event Portal</h1>
+    </div>
+
+    <div class="event-section">
+        <h2>City Cultural Festival</h2>
+
+        <p>
+            Join the community for music, art exhibitions,
+            food stalls, and cultural performances.
+        </p>
+    </div>
+
+</body>
+</html>

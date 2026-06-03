@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Link and List Styling</title>
+
+    <style>
+        /* Link Styles */
+        a:link {
+            color: blue;
+            text-decoration: none;
+        }
+
+        a:visited {
+            color: purple;
+        }
+
+        a:hover {
+            color: red;
+            text-decoration: underline;
+        }
+
+        a:active {
+            color: green;
+        }
+
+        /* Navigation Menu */
+        .nav-menu {
+            list-style-type: none; /* Remove bullets */
+            padding: 0;
+            margin: 0;
+            display: flex;
+        }
+
+        .nav-menu li {
+            margin-right: 20px;
+            padding: 10px;
+        }
+
+        /* Event List */
+        .event-list {
+            list-style-type: square;
+            list-style-position: inside;
+        }
+
+        .event-list li {
+            padding: 8px;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Community Event Portal</h1>
+
+    <!-- Navigation Menu -->
+    <ul class="nav-menu">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Events</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+
+    <hr>
+
+    <!-- Event List -->
+    <h2>Upcoming Events</h2>
+
+    <ul class="event-list">
+        <li>Rock Concert</li>
+        <li>Baking Workshop</li>
+        <li>Yoga Session</li>
+        <li>Community Festival</li>
+    </ul>
+
+</body>
+</html>
